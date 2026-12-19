@@ -1,0 +1,10 @@
+---
+import AuthPage from '../../components/app/AuthPage.astro';
+import AcceptInviteForm from '../../components/app/AcceptInviteForm';
+---
+
+<AuthPage title="Set up your account" description="Set up your Kartha clinic account from your invitation." heading="Set up your account">
+  <AcceptInviteForm client:load />
+  <noscript><p>Setting up your account needs JavaScript. Please enable it and open the invitation link again.</p></noscript>
+  <p slot="alt">Already have an account? <a href="/app/login">Sign in</a></p>
+</AuthPage>

@@ -1,0 +1,23 @@
+---
+import { icons, type IconName } from './icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  strokeWidth?: number;
+  class?: string;
+  /** Provide a label only when the icon conveys meaning on its own. */
+  label?: string;
+}
+
+const { name, size = 20, strokeWidth = 1.75, class: className, label } = Astro.props;
+const Component = icons[name];
+---
+
+{
+  label ? (
+    <Component size={size} stroke-width={strokeWidth} class={className} role="img" aria-label={label} />
+  ) : (
+    <Component size={size} stroke-width={strokeWidth} class={className} aria-hidden="true" focusable="false" />
+  )
+}

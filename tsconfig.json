@@ -1,0 +1,12 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", "node_modules", ".data", ".netlify"],
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    // Server code and scripts run directly on Node's built-in TypeScript type stripping,
+    // so only syntax that can simply be erased is allowed (no enums, namespaces or parameter properties).
+    "erasableSyntaxOnly": true
+  }
+}

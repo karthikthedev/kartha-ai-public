@@ -1,0 +1,65 @@
+{
+  "name": "kartha-ai-public",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Kartha AI: business communication and front-desk automation for Indian businesses, starting with clinics.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.ts",
+    "dev:netlify": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify:build": "node scripts/verify-build.mjs",
+    "verify": "astro check && vitest run && astro build && node scripts/verify-build.mjs",
+    "test:browser": "node scripts/browser-check.mjs",
+    "test:app": "node scripts/app-check.mjs",
+    "assets": "node scripts/generate-assets.mjs",
+    "setup:local": "node scripts/setup-local.ts",
+    "secret": "node scripts/secret.ts",
+    "db:local": "node scripts/db-local.ts",
+    "db:migrate": "node scripts/db-migrate.ts",
+    "db:seed": "node scripts/db-seed.ts",
+    "account:recover": "node scripts/account-recover.ts",
+    "admin:grant": "node scripts/admin-grant.ts",
+    "clinic:setup": "node scripts/clinic-setup.ts",
+    "call:sim": "node scripts/call-sim.ts",
+    "call:status": "node scripts/call-status.ts",
+    "ai:check": "node scripts/ai-check.ts",
+    "sms:check": "node scripts/sms-check.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.133.0",
+    "@astrojs/react": "^7.0.1",
+    "@astrojs/sitemap": "^3.7.4",
+    "@fontsource-variable/anek-latin": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@lucide/astro": "^1.54.0",
+    "astro": "^7.4.14",
+    "pg": "^8.23.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@electric-sql/pglite": "0.5.8",
+    "@electric-sql/pglite-socket": "0.2.11",
+    "@netlify/functions": "^6.0.2",
+    "@netlify/vite-plugin": "^3.0.1",
+    "@types/node": "^26.6.5",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.3"
+  },
+  "overrides": {
+    "tar": "^8.1.10"
+  }
+}

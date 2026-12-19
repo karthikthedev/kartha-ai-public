@@ -1,0 +1,52 @@
+---
+import AuthPage from '../../components/app/AuthPage.astro';
+import { site } from '../../config/site';
+---
+
+<AuthPage
+  title="Can’t get into your account?"
+  description="How to get back into your Kartha owner account if you’ve lost access to your email or phone."
+  heading="Can’t get into your account?"
+  wide
+>
+  <div class="account-help">
+    <h2 class="h3">Forgot your password?</h2>
+    <p><a href="/app/forgot-password">Ask for a reset link</a>. We’ll email it to the address you sign in with.</p>
+
+    <h2 class="h3">Forgot which email you used?</h2>
+    <p>
+      If you added a mobile number in your Kartha settings, <a href="/app/forgot-email">we can text it a code</a> and show you the email.
+    </p>
+
+    <h2 class="h3">Lost access to both your email and your phone?</h2>
+    <p>A person at Kartha can move your account to a new email address. Email <a href={`mailto:${site.email}`}>{site.email}</a> from any address with:</p>
+    <ul>
+      <li>your business’s name and city, and your own name;</li>
+      <li>the email you think you signed up with, if you remember it;</li>
+      <li>a new email address you can use, and a good time to call you.</li>
+    </ul>
+    <p>To make sure it’s really you, we check documents for your business (such as a GST certificate or clinic registration) and call the phone number your business lists publicly. We never rely on a number given to us in the request.</p>
+    <p>
+      For your security, the change takes effect only after a waiting period (usually 3 days), and we email your old address in the meantime, in case
+      someone else is pretending to be you. Then we email your new address a link to choose a new password.
+    </p>
+    <p><strong>Your business, settings, enquiries and conversations stay exactly as they are.</strong> It’s the same account, with a new email.</p>
+  </div>
+  <p slot="alt"><a href="/app/login">Back to sign in</a></p>
+</AuthPage>
+
+<style>
+  .account-help {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .account-help h2:not(:first-child) {
+    margin-top: 0.75rem;
+  }
+
+  .account-help ul {
+    padding-left: 1.2rem;
+    list-style: disc;
+  }
+</style>

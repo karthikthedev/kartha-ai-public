@@ -1,0 +1,400 @@
+---
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import ClinicLoginButton from './ClinicLoginButton.astro';
+import Icon from './Icon.astro';
+import { primaryNav, cta, clinicLogin } from '../config/site';
+
+interface Props {
+  currentPath: string;
+  hideCta?: boolean;
+}
+
+const { currentPath, hideCta = false } = Astro.props;
+const isCurrent = (href: string) => !href.includes('#') && href === currentPath;
+---
+
+<header class="site-header" data-site-header>
+  <div class="container site-header__inner">
+    <a href="/" class="site-header__brand" aria-label="Kartha home">
+      <Logo size={30} />
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <ul role="list">
+        {
+          primaryNav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <ClinicLoginButton size="sm" class="site-header__login" />
+      <details class="account-menu" data-account-menu>
+        <summary class="account-menu__button">
+          Account
+          <Icon name="chevron-down" size={16} />
+        </summary>
+        <div class="account-menu__panel">
+          <a class="account-menu__item" href={clinicLogin.href} data-clinic-login>
+            <Icon name="log-in" size={16} />
+            {clinicLogin.label}
+          </a>
+        </div>
+      </details>
+      {
+        !hideCta && (
+          <Button href={cta.primary.href} size="sm" class="site-header__cta">
+            {cta.primary.label}
+          </Button>
+        )
+      }
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="visually-hidden" data-menu-label>Open menu</span>
+        <span class="menu-toggle__bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" hidden data-mobile-menu>
+    <nav class="container mobile-menu__inner" aria-label="Mobile">
+      <ul role="list">
+        {
+          primaryNav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mobile-menu__actions">
+        <Button href={cta.primary.href} size="lg" block arrow>{cta.primary.label}</Button>
+      </div>
+      <p class="mobile-menu__label">Account</p>
+      <ClinicLoginButton size="lg" block />
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = header?.querySelector<HTMLElement>('[data-mobile-menu]');
+  const label = toggle?.querySelector<HTMLElement>('[data-menu-label]');
+
+  if (header && toggle && menu && label) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Close menu' : 'Open menu';
+      menu.hidden = !open;
+      header.classList.toggle('is-menu-open', open);
+    };
+
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+
+    menu.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    const account = header.querySelector<HTMLDetailsElement>('[data-account-menu]');
+
+    window.matchMedia('(min-width: 960px)').addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+      // The Account dropdown is hidden below 960px: never leave it open across the switch.
+      if (account) account.open = false;
+    });
+
+    // Account dropdown (a native <details>): close on Escape (focus back to its button) and on any outside click.
+    if (account) {
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !account.open) return;
+        const summary = account.querySelector('summary');
+        account.open = false;
+        // Never move focus to a button that is hidden at this viewport width.
+        if (summary?.checkVisibility()) summary.focus();
+      });
+      document.addEventListener('click', (event) => {
+        if (account.open && !account.contains(event.target as Node)) account.open = false;
+      });
+    }
+
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 4);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(251 248 243 / 0.9);
+    -webkit-backdrop-filter: saturate(1.3) blur(10px);
+    backdrop-filter: saturate(1.3) blur(10px);
+    border-bottom: 1px solid transparent;
+    transition:
+      border-color var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+    view-transition-name: site-header;
+  }
+
+  .site-header.is-scrolled,
+  .site-header.is-menu-open {
+    border-bottom-color: var(--line);
+    box-shadow: 0 6px 20px -16px rgb(20 22 46 / 0.35);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    height: var(--header-h);
+  }
+
+  .site-header__brand {
+    display: inline-flex;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+  }
+
+  .site-nav {
+    display: none;
+    margin-inline: auto;
+  }
+
+  .site-nav ul {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .site-nav a,
+  .mobile-menu a:not(.btn) {
+    text-decoration: none;
+    color: var(--ink-2);
+    font-weight: 500;
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .site-nav a {
+    display: inline-block;
+    padding: 0.5rem 0.8rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.9375rem;
+  }
+
+  .site-nav a:hover {
+    color: var(--ink);
+    background: rgb(20 22 46 / 0.05);
+  }
+
+  .site-nav a[aria-current='page'] {
+    color: var(--indigo-700);
+    background: var(--indigo-50);
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-left: auto;
+  }
+
+  .menu-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+  }
+
+  .menu-toggle__bars {
+    display: grid;
+    gap: 5px;
+    width: 18px;
+  }
+
+  .menu-toggle__bars span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ink);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-toggle__bars span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-toggle__bars span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+
+  .mobile-menu {
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+  }
+
+  .mobile-menu__inner {
+    padding-block: var(--space-4) var(--space-6);
+  }
+
+  .mobile-menu ul {
+    margin-bottom: var(--space-5);
+  }
+
+  .mobile-menu li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .mobile-menu a:not(.btn) {
+    display: block;
+    padding: 0.95rem 0.25rem;
+    font-size: var(--text-lg);
+    font-weight: 560;
+    color: var(--ink);
+  }
+
+  .mobile-menu a[aria-current='page'] {
+    color: var(--indigo-700);
+  }
+
+  .mobile-menu__actions {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .mobile-menu__label {
+    margin: var(--space-5) 0 var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink-3, var(--ink-2));
+  }
+
+  /* Clinic Login: inside the mobile menu below 640px, an inline button from 640px to 959px,
+     and the Account dropdown from 960px. */
+  .site-header__actions :global(.site-header__login) {
+    display: none;
+  }
+
+  /* Shown from 640px and hidden again at 960px (see the min-width: 960px block below). Both this and the
+     Account dropdown switch on the same 960px threshold, so no width, fractional or not, falls in a gap or overlaps. */
+  @media (min-width: 640px) {
+    .site-header__actions :global(.site-header__login) {
+      display: inline-flex;
+    }
+  }
+
+  .account-menu {
+    display: none;
+    position: relative;
+  }
+
+  .account-menu__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 40px;
+    padding: 0.5rem 0.8rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink-2);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .account-menu__button::-webkit-details-marker {
+    display: none;
+  }
+
+  .account-menu__button:hover,
+  .account-menu[open] .account-menu__button {
+    color: var(--ink);
+    background: rgb(20 22 46 / 0.05);
+  }
+
+  .account-menu__panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    min-width: 11rem;
+    padding: var(--space-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg, 16px);
+    background: var(--surface);
+    box-shadow: 0 12px 32px -16px rgb(20 22 46 / 0.35);
+  }
+
+  .account-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: var(--radius-md, 12px);
+    font-size: 0.9375rem;
+    font-weight: 560;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .account-menu__item:hover {
+    background: var(--indigo-50);
+    color: var(--indigo-700);
+  }
+
+  @media (max-width: 380px) {
+    .site-header__cta {
+      padding-inline: 0.8rem;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .site-nav {
+      display: block;
+    }
+
+    .menu-toggle,
+    .mobile-menu {
+      display: none !important;
+    }
+
+    .site-header__actions {
+      margin-left: 0;
+    }
+
+    .site-header__actions :global(.site-header__login) {
+      display: none;
+    }
+
+    .account-menu {
+      display: block;
+    }
+  }
+</style>

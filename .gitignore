@@ -1,0 +1,41 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Netlify CLI link state (never commit)
+.netlify/
+
+# Environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Logs and local artefacts
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+.lighthouse/
+qa/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.vs/
+
+# Local agent state (worktrees, drafts, personal settings; never commit)
+.claude/worktrees/
+.claude/pr-drafts/
+.claude/settings.local.json
+
+# Local PGlite database used by `npm run db:local` (never commit)
+.data/
+
+# Prompts saved by `npm run call:sim -- --voice google`, for listening to
+voice-samples/

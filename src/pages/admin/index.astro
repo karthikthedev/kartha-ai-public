@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdminApp from '../../components/admin/AdminApp';
+---
+
+<BaseLayout title="Admin" description="Kartha's admin dashboard for managing clinics." noindex chrome="owner">
+  <div class="container app-page">
+    <h1 class="visually-hidden">Kartha admin dashboard</h1>
+    <AdminApp client:only="react" />
+    <noscript>
+      <p>The admin dashboard needs JavaScript. Please enable it and reload the page.</p>
+    </noscript>
+  </div>
+</BaseLayout>
+
+<style>
+  .app-page {
+    padding-block: clamp(1.25rem, 3vw, 2.5rem) 4rem;
+  }
+</style>

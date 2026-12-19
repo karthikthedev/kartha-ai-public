@@ -1,0 +1,24 @@
+---
+/**
+ * The one "Clinic Login" button. It always opens the clinic dashboard (/app) in the same tab, never
+ * Kartha's admin dashboard. `data-clinic-login` lets scripts/verify-build.mjs and the browser check
+ * find every instance.
+ */
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { clinicLogin } from '../config/site';
+
+interface Props {
+  variant?: 'primary' | 'accent' | 'secondary' | 'ghost-light';
+  size?: 'sm' | 'md' | 'lg';
+  block?: boolean;
+  class?: string;
+}
+
+const { variant = 'secondary', size = 'md', block = false, class: className } = Astro.props;
+---
+
+<Button href={clinicLogin.href} variant={variant} size={size} block={block} class={className} data-clinic-login>
+  <Icon name="log-in" size={size === 'sm' ? 16 : 18} />
+  {clinicLogin.label}
+</Button>

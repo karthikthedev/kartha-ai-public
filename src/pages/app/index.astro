@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Dashboard from '../../components/app/Dashboard';
+---
+
+<BaseLayout title="Dashboard" description="Your Kartha clinic dashboard: doctors, calendars and bookings." noindex chrome="owner">
+  <div class="container app-page">
+    <h1 class="visually-hidden">Kartha clinic dashboard</h1>
+    <Dashboard client:only="react" />
+    <noscript>
+      <p>The dashboard needs JavaScript. Please enable it and reload the page.</p>
+    </noscript>
+  </div>
+</BaseLayout>
+
+<style>
+  .app-page {
+    padding-block: clamp(1.25rem, 3vw, 2.5rem) 4rem;
+  }
+</style>

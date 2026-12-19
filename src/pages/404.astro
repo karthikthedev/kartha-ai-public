@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import type { IconName } from '../components/icons';
+
+const suggestions: { href: string; label: string; icon: IconName }[] = [
+  { href: '/', label: 'Home', icon: 'phone-call' },
+  { href: '/chat', label: 'Chat demo', icon: 'stethoscope' },
+  { href: '/app', label: 'Clinic login', icon: 'calendar-check' },
+];
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you were looking for couldn’t be found."
+  noindex
+  canonical={false}
+>
+  <section class="section not-found">
+    <div class="not-found__pattern jaali" aria-hidden="true"></div>
+    <div class="container not-found__inner">
+      <div class="not-found__chat" aria-hidden="true">
+        <span class="nf-bubble nf-bubble--kartha">Sorry, that page is not on the menu.</span>
+        <span class="nf-bubble nf-bubble--customer">Press 1 for the homepage</span>
+      </div>
+      <p class="eyebrow">Error 404</p>
+      <h1 class="h1">We couldn’t find that page.</h1>
+      <p class="lead">The link may be broken, or the page may have moved. Here are some good places to go next.</p>
+
+      <ul class="not-found__links" role="list">
+        {
+          suggestions.map((s) => (
+            <li>
+              <a href={s.href}>
+                <Icon name={s.icon} size={18} />
+                <span>{s.label}</span>
+                <Icon name="arrow-right" size={16} strokeWidth={2} class="not-found__arrow" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <Button href="/" arrow>Back to home</Button>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .not-found__pattern {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: radial-gradient(ellipse 50% 60% at 50% 20%, #000 0%, transparent 75%);
+    mask-image: radial-gradient(ellipse 50% 60% at 50% 20%, #000 0%, transparent 75%);
+  }
+
+  .not-found__inner {
+    position: relative;
+    display: grid;
+    gap: var(--space-5);
+    justify-items: center;
+    max-width: 640px;
+    text-align: center;
+  }
+
+  .not-found__chat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: min(100%, 380px);
+    margin-bottom: var(--space-4);
+    text-align: left;
+  }
+
+  .nf-bubble {
+    max-width: 88%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 16px;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .nf-bubble--customer {
+    align-self: flex-end;
+    background: var(--indigo-700);
+    color: #fff;
+    border-bottom-right-radius: 5px;
+  }
+
+  .nf-bubble--kartha {
+    align-self: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-bottom-left-radius: 5px;
+  }
+
+  .not-found__links {
+    display: grid;
+    width: 100%;
+    gap: var(--space-2);
+    margin-block: var(--space-2) var(--space-4);
+  }
+
+  .not-found__links a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+
+  .not-found__links a:hover {
+    border-color: var(--indigo-600);
+    transform: translateY(-1px);
+  }
+
+  .not-found__links a > :global(svg:first-child) {
+    color: var(--indigo-700);
+  }
+
+  .not-found__links span {
+    flex: 1;
+    text-align: left;
+  }
+
+  @media (min-width: 560px) {
+    .not-found__links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

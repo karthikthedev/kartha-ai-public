@@ -1,0 +1,152 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { footerNav, site } from '../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a href="/" class="site-footer__logo" aria-label="Kartha home">
+          <Logo size={30} />
+        </a>
+        <p>
+          {site.tagline}
+        </p>
+        <a class="site-footer__email" href={`mailto:${site.email}`}>
+          <Icon name="mail" size={18} />
+          <span>{site.email}</span>
+        </a>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Footer">
+        {
+          footerNav.map((group) => (
+            <div>
+              <h2 class="site-footer__heading">{group.title}</h2>
+              <ul role="list">
+                {group.links.map((link) => (
+                  <li>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© {year} Kartha. Source-available engineering showcase.</p>
+      <p>Kartha doesn’t give medical advice.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    background: var(--paper-2);
+    padding-block: var(--space-16) var(--space-8);
+    font-size: var(--text-sm);
+    color: var(--ink-2);
+  }
+
+  .site-footer__top {
+    display: grid;
+    gap: var(--space-12);
+  }
+
+  .site-footer__brand {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 360px;
+    align-content: start;
+  }
+
+  .site-footer__logo {
+    width: fit-content;
+    text-decoration: none;
+    --logo-ring: var(--paper-2);
+  }
+
+  .site-footer__brand p {
+    line-height: 1.6;
+  }
+
+  .site-footer__email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    color: var(--indigo-700);
+    font-weight: 600;
+    text-decoration: none;
+    word-break: break-all;
+  }
+
+  .site-footer__email:hover span {
+    text-decoration: underline;
+  }
+
+  .site-footer__nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8) var(--space-6);
+  }
+
+  .site-footer__heading {
+    margin-bottom: var(--space-3);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .site-footer__nav ul {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .site-footer__nav a {
+    color: var(--ink-2);
+    text-decoration: none;
+    padding-block: 0.15rem;
+    display: inline-block;
+  }
+
+  .site-footer__nav a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--space-12);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--line);
+    color: var(--ink-3);
+    font-size: var(--text-xs);
+  }
+
+  @media (min-width: 720px) {
+    .site-footer__nav {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 960px) {
+    .site-footer__top {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    }
+  }
+</style>

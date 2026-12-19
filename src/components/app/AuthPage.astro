@@ -1,0 +1,62 @@
+---
+/**
+ * The page shell for signing in, signing up and recovering an account: one centred card.
+ * Links under the card's content go in the `alt` slot.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  intro?: string;
+  /** A wider card for pages of text rather than a form. */
+  wide?: boolean;
+}
+
+const { title, description, heading, intro, wide = false } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} noindex chrome="owner">
+  <section class="auth-page container">
+    <div class:list={['auth-card card', { 'auth-card--wide': wide }]}>
+      <h1 class="h2">{heading}</h1>
+      {intro && <p class="muted">{intro}</p>}
+      <slot />
+      {
+        Astro.slots.has('alt') && (
+          <div class="auth-page__alt text-sm">
+            <slot name="alt" />
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .auth-page {
+    padding-block: clamp(2rem, 6vw, 4.5rem);
+  }
+
+  .auth-card {
+    max-width: 440px;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+  }
+
+  .auth-card--wide {
+    max-width: 640px;
+  }
+
+  .auth-card .muted {
+    margin: 0.4rem 0 1.4rem;
+  }
+
+  .auth-page__alt {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+    color: var(--ink-2);
+  }
+</style>

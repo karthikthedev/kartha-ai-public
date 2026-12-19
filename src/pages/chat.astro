@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ChatWidget from '../components/chat/ChatWidget';
+---
+
+<BaseLayout
+  title="Chat"
+  description="Chat with a business's virtual assistant, powered by Kartha."
+  noindex
+  chrome="customer"
+>
+  <div class="chat-page">
+    <h1 class="visually-hidden">Chat with the business</h1>
+    <ChatWidget client:only="react" mode="page" />
+    <noscript>
+      <p class="chat-page__noscript">This chat needs JavaScript. Please enable it, or contact the business directly.</p>
+    </noscript>
+    <p class="chat-page__powered">
+      Powered by <a href="/">Kartha</a>
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .chat-page {
+    width: min(100% - 1.5rem, 560px);
+    margin-inline: auto;
+    padding-block: 1rem 0.5rem;
+  }
+
+  .chat-page__noscript {
+    padding: var(--space-6);
+    text-align: center;
+  }
+
+  .chat-page__powered {
+    margin-top: 0.6rem;
+    text-align: center;
+    font-size: var(--text-xs);
+    color: var(--ink-3);
+  }
+</style>

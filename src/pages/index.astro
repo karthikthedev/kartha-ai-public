@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout title={site.productName} description={site.description}>
+  <section class="section">
+    <div class="container home">
+      <p class="eyebrow">Engineering showcase</p>
+      <h1 class="h1">{site.productName}</h1>
+      <p class="lead">{site.tagline}</p>
+      <p>
+        This is a local-development shell around the real application code: the clinic dashboard (<code>/app</code>), the
+        operator dashboard (<code>/admin</code>) and the customer chat (<code>/chat</code>). Phone keypad booking runs on
+        the server and is exercised through <code>npm run call:sim</code> and the automated tests, not through a real
+        telephony account. See the README for what is implemented and what is not.
+      </p>
+      <div class="actions">
+        <Button href="/app" arrow>Clinic dashboard</Button>
+        <Button href="/chat" variant="secondary">Chat demo</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .home { display: grid; gap: var(--space-5); max-width: 720px; }
+  .actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+</style>

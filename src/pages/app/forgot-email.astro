@@ -1,0 +1,15 @@
+---
+import AuthPage from '../../components/app/AuthPage.astro';
+import ForgotEmailForm from '../../components/app/ForgotEmailForm';
+---
+
+<AuthPage
+  title="Find your login email"
+  description="Find the email address you sign in to Kartha with, using your verified mobile number."
+  heading="Forgot which email you used?"
+  intro="If you added a mobile number in your Kartha settings, we can text it a code and show you the email you sign in with."
+>
+  <ForgotEmailForm client:load />
+  <p slot="alt"><a href="/app/forgot-password">Forgot your password?</a> · <a href="/app/login">Back to sign in</a></p>
+  <p slot="alt">No mobile number on your account, or lost it? <a href="/app/account-help">Here’s how we can help</a>.</p>
+</AuthPage>

@@ -1,0 +1,14 @@
+---
+import AuthPage from '../../components/app/AuthPage.astro';
+import AuthForm from '../../components/app/AuthForm';
+---
+
+<AuthPage
+  title="Create an account"
+  description="Create your Kartha owner account (invite-only early access)."
+  heading="Create your account"
+  intro="Kartha is in early access. You'll need the invite code we sent you."
+>
+  <AuthForm client:load mode="signup" />
+  <p slot="alt">Already have an account? <a href="/app/login">Sign in</a>. Sign-up needs an invite code from the operator.</p>
+</AuthPage>

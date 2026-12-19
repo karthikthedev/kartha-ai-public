@@ -1,0 +1,80 @@
+---
+/**
+ * Kartha logo: a speech-bubble mark containing a "K", with a marigold "answered" dot,
+ * plus the lowercase wordmark. `tone="light"` is for dark backgrounds.
+ */
+interface Props {
+  tone?: 'dark' | 'light';
+  size?: number;
+  showWordmark?: boolean;
+  class?: string;
+}
+
+const { tone = 'dark', size = 32, showWordmark = true, class: className } = Astro.props;
+---
+
+<span class:list={['logo', `logo--${tone}`, className]} style={`--logo-size:${size}px`}>
+  <svg class="logo__mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <path
+      class="logo__bubble"
+      d="M10 2.5H22A7.5 7.5 0 0 1 29.5 10V17.5A7.5 7.5 0 0 1 22 25H15L8.8 29.8L10 25A7.5 7.5 0 0 1 2.5 17.5V10A7.5 7.5 0 0 1 10 2.5Z"
+    ></path>
+    <path
+      class="logo__k"
+      d="M11.75 8.25V19.25M20 8.25L12.5 14.1M15.3 11.92L20.25 19.25"
+      fill="none"
+      stroke-width="2.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    ></path>
+    <circle class="logo__dot" cx="26" cy="6" r="4.2" stroke-width="2"></circle>
+  </svg>
+  {showWordmark && <span class="logo__word">kartha</span>}
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--logo-size) * 0.3);
+    line-height: 1;
+  }
+
+  .logo__bubble {
+    fill: var(--indigo-700);
+  }
+
+  .logo__k {
+    stroke: #fff;
+  }
+
+  .logo__dot {
+    fill: var(--marigold-500);
+    stroke: var(--logo-ring, var(--paper));
+  }
+
+  .logo__word {
+    font-family: var(--font-display);
+    font-size: calc(var(--logo-size) * 0.78);
+    font-weight: 680;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    transform: translateY(-0.04em);
+  }
+
+  .logo--light .logo__bubble {
+    fill: #fff;
+  }
+
+  .logo--light .logo__k {
+    stroke: var(--indigo-800);
+  }
+
+  .logo--light .logo__dot {
+    stroke: var(--logo-ring, var(--indigo-950));
+  }
+
+  .logo--light .logo__word {
+    color: #fff;
+  }
+</style>

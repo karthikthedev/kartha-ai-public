@@ -1,0 +1,25 @@
+{
+  "exophone": "+918047000000",
+  "receptionPhone": "+919800000000",
+  "bookingEnabled": true,
+  "bookingDays": 2,
+  "minNoticeMinutes": 10,
+  "maxBookingsPerPhonePerDay": 2,
+  "doctors": [
+    {
+      "key": 1,
+      "name": "Dr. Ramesh Kumar",
+      "specialty": "General physician",
+      "slotMinutes": 15,
+      "sessions": { "mon-sat": ["10:00-13:00", "17:00-20:00"] }
+    },
+    {
+      "key": 2,
+      "name": "Dr. Priya Rao",
+      "specialty": "Children's doctor",
+      "slotMinutes": 10,
+      "sessions": { "mon,wed,fri": ["17:00-20:00"], "sat": ["10:00-13:00"] }
+    }
+  ],
+  "closures": [{ "date": "2026-11-09", "reason": "Clinic holiday" }, { "date": "2026-11-12", "doctorKey": 2, "reason": "Doctor on leave" }]
+}

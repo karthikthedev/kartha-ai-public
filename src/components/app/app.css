@@ -1,0 +1,1286 @@
+/* Clinic dashboard, admin dashboard and sign-in forms. Uses the global design tokens from src/styles/global.css. */
+
+.kapp {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.kapp--narrow {
+  max-width: 560px;
+}
+
+/* Long button labels wrap inside the dashboards instead of overflowing on phones. */
+.kapp .btn,
+.kdialog .btn {
+  white-space: normal;
+  text-align: center;
+}
+
+.kapp__state {
+  padding: var(--space-12) 0;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+.kapp__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.kapp__title {
+  font-size: var(--text-2xl);
+  overflow-wrap: anywhere;
+}
+
+.kapp__account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.kapp__account .muted {
+  overflow-wrap: anywhere;
+}
+
+.kapp__nav {
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+
+.kapp__nav a {
+  flex: none;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 3px solid transparent;
+  color: var(--ink-2);
+  font-weight: 560;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.kapp__nav a:hover {
+  color: var(--ink);
+}
+
+.kapp__nav a[aria-current='page'] {
+  border-bottom-color: var(--indigo-700);
+  color: var(--indigo-700);
+}
+
+.kapp__panel {
+  min-width: 0;
+}
+
+/* ---- Panels ---- */
+.kpanel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.kempty {
+  padding: var(--space-8) var(--space-4);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  text-align: center;
+  color: var(--ink-2);
+}
+
+/* ---- Forms ---- */
+.kauth,
+.kform {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.kform.card {
+  padding: var(--space-6);
+}
+
+.kfield {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.kfield label {
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.kfield input,
+.kfield select,
+.kfield textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.kfield textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.kfield input:focus-visible,
+.kfield select:focus-visible,
+.kfield textarea:focus-visible,
+.kcheck input:focus-visible {
+  outline: 3px solid var(--indigo-200);
+  outline-offset: 1px;
+  border-color: var(--indigo-600);
+}
+
+.kfield [aria-invalid='true'] {
+  border-color: var(--red-700);
+}
+
+.kfield--inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.kfield--inline select,
+.kfield--inline input {
+  width: auto;
+  min-height: 40px;
+}
+
+.kfield__hint {
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}
+
+.kfield__error {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--red-700);
+}
+
+.kcheck {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.kcheck input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--indigo-700);
+}
+
+.kform__message {
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--indigo-50);
+  color: var(--indigo-800);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.kform__message--error {
+  background: var(--red-100);
+  color: var(--red-700);
+}
+
+.kform__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.kbtn--danger {
+  border-color: var(--red-700);
+  color: var(--red-700);
+}
+
+.btn.kbtn--danger-solid {
+  --btn-bg: var(--red-700);
+  --btn-bg-hover: #8f1c13;
+  box-shadow: none;
+}
+
+/* ---- Badges ---- */
+.kbadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--slate-100);
+  color: var(--slate-600);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kbadge--ok {
+  background: var(--teal-100);
+  color: var(--teal-700);
+}
+
+.kbadge--alert {
+  background: var(--red-100);
+  color: var(--red-700);
+}
+
+/* ---- Slot statuses ----
+ * Each status has a text label, a colour and a mark, so colour is never the only signal:
+ * available (teal, +), pre-booked (marigold, dashed, ◐), booked (indigo, ●),
+ * cancelled (red, ×), unavailable (slate, hatched, –). */
+.kchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.kchip::before {
+  font-size: 0.85em;
+  line-height: 1;
+}
+
+.kchip--available {
+  background: var(--teal-100);
+  color: var(--teal-700);
+  border-color: var(--teal-500);
+}
+
+.kchip--available::before {
+  content: '+' / '';
+}
+
+.kchip--prebooked {
+  background: var(--marigold-100);
+  color: var(--marigold-700);
+  border: 1px dashed var(--marigold-600);
+}
+
+.kchip--prebooked::before {
+  content: '◐' / '';
+}
+
+.kchip--booked {
+  background: var(--indigo-100);
+  color: var(--indigo-800);
+  border-color: var(--indigo-500);
+}
+
+.kchip--booked::before {
+  content: '●' / '';
+}
+
+.kchip--cancelled {
+  background: var(--red-100);
+  color: var(--red-700);
+  border-color: var(--red-700);
+}
+
+.kchip--cancelled::before {
+  content: '×' / '';
+}
+
+.kchip--unavailable {
+  background: repeating-linear-gradient(135deg, var(--slate-100) 0 4px, var(--surface) 4px 8px);
+  color: var(--slate-600);
+  border-color: var(--slate-400);
+}
+
+.kchip--unavailable::before {
+  content: '–' / '';
+}
+
+.klegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- Dialogs ---- */
+.kdialog {
+  width: min(600px, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  overflow: auto;
+}
+
+.kdialog--wide {
+  width: min(860px, calc(100vw - 1.5rem));
+}
+
+.kdialog::backdrop {
+  background: rgb(20 22 46 / 0.45);
+}
+
+.kdialog__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.kdialog__title {
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+
+.kdialog__close {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.kdialog__close:focus-visible {
+  outline: 3px solid var(--indigo-200);
+}
+
+.kdialog__body {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+.kdialog__meta {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.kdialog__section {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.kdialog__subtitle {
+  font-size: var(--text-md);
+}
+
+.kbooking {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.kbooking dt {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.kbooking dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.kbooking__wide {
+  grid-column: 1 / -1;
+}
+
+.khistory {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.kconfirm {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--red-700);
+  border-radius: var(--radius-md);
+  background: #fff7f6;
+}
+
+.kconfirm__question {
+  font-size: var(--text-lg);
+  font-weight: 650;
+}
+
+/* ---- Calendar ---- */
+.kcal {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.kcal__toolbar,
+.kcal__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.kcal__doctor {
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+.kcal__pick {
+  margin-left: auto;
+}
+
+.kcal__heading {
+  font-size: var(--text-xl);
+}
+
+.kcal__relative {
+  color: var(--indigo-700);
+}
+
+/* A segmented control: Month, Week, Day. */
+.kseg {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+}
+
+.kseg button {
+  min-height: 40px;
+  padding: 0.4rem 1rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kseg button[aria-pressed='true'] {
+  background: var(--indigo-700);
+  color: #fff;
+}
+
+.kseg button:focus-visible,
+.kmonth__day:focus-visible,
+.kslot:focus-visible,
+.kweek__head:focus-visible,
+.kbookrow:focus-visible {
+  outline: 3px solid var(--indigo-300);
+  outline-offset: 2px;
+}
+
+/* Month */
+.kmonth {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.kmonth__weekdays,
+.kmonth__days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.kmonth__weekdays {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-align: center;
+  color: var(--ink-3);
+}
+
+.kmonth__days {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kmonth__day {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  width: 100%;
+  min-height: 86px;
+  padding: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.kmonth__day:hover {
+  border-color: var(--indigo-300);
+}
+
+.kmonth__day.is-outside {
+  opacity: 0.55;
+}
+
+.kmonth__day.is-today {
+  border: 2px solid var(--indigo-700);
+}
+
+.kmonth__day.is-selected {
+  box-shadow: inset 0 0 0 2px var(--marigold-500);
+}
+
+.kmonth__day--day_off,
+.kmonth__day--doctor_inactive {
+  background: repeating-linear-gradient(135deg, var(--paper-2) 0 6px, var(--surface) 6px 12px);
+}
+
+.kmonth__day--closed,
+.kmonth__day--leave {
+  background: var(--red-100);
+}
+
+.kmonth__date {
+  font-weight: 700;
+}
+
+.kmonth__note,
+.kmonth__counts {
+  display: grid;
+  gap: 0.15rem;
+  font-size: var(--text-xs);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.kmonth__note {
+  color: var(--ink-2);
+}
+
+.kcount {
+  color: var(--ink-3);
+}
+
+.kcount--available {
+  color: var(--teal-700);
+  font-weight: 600;
+}
+
+.kcount--booked {
+  color: var(--indigo-700);
+  font-weight: 600;
+}
+
+/* Week */
+.kweek {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.kweek__day {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.kweek__day.is-today {
+  border: 2px solid var(--indigo-700);
+}
+
+.kweek__head {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.3rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  text-align: left;
+  cursor: pointer;
+}
+
+.kweek__name {
+  font-weight: 700;
+}
+
+.kweek__summary,
+.kweek__empty {
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}
+
+.kweek__slots {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Day */
+.kday {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.kday__head {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--paper-2);
+}
+
+.kday__head--closed,
+.kday__head--leave {
+  background: var(--red-100);
+}
+
+.kday__extra {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.kslots {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kslot {
+  display: grid;
+  grid-template-columns: minmax(9.5rem, auto) 5.5rem auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 52px;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.kslot:hover {
+  border-color: var(--indigo-300);
+}
+
+.kslot--available {
+  border-left-color: var(--teal-500);
+}
+
+.kslot--prebooked {
+  border-left: 5px dashed var(--marigold-600);
+  background: #fffaf0;
+}
+
+.kslot--booked {
+  border-left-color: var(--indigo-600);
+  background: var(--indigo-50);
+}
+
+.kslot--cancelled {
+  border-left-color: var(--red-700);
+}
+
+.kslot--unavailable {
+  border-left-color: var(--slate-400);
+  background: repeating-linear-gradient(135deg, var(--paper) 0 6px, var(--surface) 6px 12px);
+  color: var(--ink-2);
+}
+
+.kslot__time {
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.kslot__token {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.kslot__who {
+  display: grid;
+  min-width: 0;
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.kslot--compact {
+  grid-template-columns: 1fr;
+  gap: 0.1rem;
+  min-height: 0;
+  padding: 0.35rem 0.45rem;
+  border-left-width: 4px;
+  font-size: var(--text-xs);
+}
+
+.kslot--compact .kslot__time {
+  font-size: var(--text-xs);
+}
+
+.kslot--compact .kslot__token {
+  font-size: 0.7rem;
+}
+
+.kslot--compact .kchip {
+  justify-self: start;
+  padding: 0 0.35rem;
+  font-size: 0.66rem;
+}
+
+/* ---- Booking lists (overview and bookings) ---- */
+.kbookrows {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kbookrow {
+  display: grid;
+  grid-template-columns: minmax(12rem, auto) 5.5rem minmax(8rem, 1fr) minmax(0, 1.5fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 52px;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.kbookrow:hover {
+  border-color: var(--indigo-300);
+}
+
+.kbookrow__when {
+  font-weight: 650;
+}
+
+.kbookrow__token,
+.kbookrow__doctor {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.kbookrow__who {
+  min-width: 0;
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.kfilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.kfilters .kfield {
+  flex: 1 1 160px;
+}
+
+.kbookings {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* ---- Overview ---- */
+.koverview {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.koverview__date {
+  font-size: var(--text-lg);
+}
+
+.koverview__title {
+  margin-bottom: var(--space-3);
+}
+
+.kdoctorday {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kdoctorday__card {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.kdoctorday__head {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.kdoctorday__off {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+  font-weight: 600;
+}
+
+.kstats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  width: 100%;
+  margin: 0;
+}
+
+.kstats__item {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+}
+
+.kstats__item dt {
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}
+
+.kstats__item dd {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.kstats__item--booked dd {
+  color: var(--indigo-700);
+}
+
+.kstats__item--prebooked dd {
+  color: var(--marigold-700);
+}
+
+.kstats__item--available dd {
+  color: var(--teal-700);
+}
+
+.kstats__item--cancelled dd {
+  color: var(--red-700);
+}
+
+/* ---- Doctors, hours and closures ---- */
+.kdoctors {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.kdoctor-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kdoctor {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-5);
+}
+
+.kdoctor.is-off {
+  background: var(--paper);
+}
+
+.kdoctor__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.kdoctor__name {
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+
+.kdoctor__hours {
+  font-size: var(--text-sm);
+}
+
+.khours {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--space-3);
+}
+
+.khours__day {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.khours__day legend {
+  padding: 0 0.3rem;
+  font-weight: 650;
+}
+
+.khours__session {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.khours__session .kfield {
+  flex: 1 1 110px;
+}
+
+.ktable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.ktable caption {
+  text-align: left;
+  padding-bottom: var(--space-1);
+}
+
+.ktable th,
+.ktable td {
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.kconflicts {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--red-700);
+  border-radius: var(--radius-md);
+  background: #fff7f6;
+  font-size: var(--text-sm);
+}
+
+.kconflicts ul {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.kclosures {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-6);
+}
+
+.kclosures__list,
+.kowners__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kclosures__list li,
+.kowners__list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.kclosures__form {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+/* ---- Settings ---- */
+.ksettings {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 720px;
+}
+
+.ksettings--wide {
+  max-width: 860px;
+}
+
+.ksettings__account,
+.ksettings__booking,
+.kaccess,
+.kowners,
+.ksms {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+.kaccount__part {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.ksettings__account > .kaccount__part {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.kaccount__part h4 {
+  font-size: var(--text-md);
+}
+
+.kaccount__part .kfield--inline {
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.kaccount__part .kfield--inline .kfield {
+  flex: 1 1 220px;
+}
+
+.ksettings__link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.ksettings__link code {
+  flex: 1 1 260px;
+  min-width: 0;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.kpaused {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 720px;
+  padding: var(--space-6);
+  border-color: var(--red-700);
+}
+
+/* ---- Admin ---- */
+.kclinic-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kclinic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  color: inherit;
+  text-decoration: none;
+}
+
+.kclinic:hover {
+  border-color: var(--indigo-300);
+}
+
+.kclinic.is-off {
+  background: var(--paper);
+}
+
+.kclinic__name {
+  overflow-wrap: anywhere;
+}
+
+.kclinic__facts {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
+}
+
+.kclinic__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.kclinic__title .h2 {
+  font-size: var(--text-2xl);
+  overflow-wrap: anywhere;
+}
+
+.kinvite {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--marigold-200);
+  border-radius: var(--radius-md);
+  background: var(--marigold-100);
+  font-size: var(--text-sm);
+}
+
+.kactivity {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kactivity li {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: var(--space-3);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.kactivity__what,
+.kactivity__who {
+  overflow-wrap: anywhere;
+}
+
+/* ---- Phones and tablets ---- */
+@media (max-width: 900px) {
+  .kweek {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kweek__slots {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  }
+
+  .kbookrow {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .kbookrow__doctor,
+  .kbookrow__who {
+    grid-column: 1 / -1;
+  }
+
+  .kactivity li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .kslot:not(.kslot--compact) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem var(--space-2);
+  }
+
+  .kslot__token {
+    justify-self: end;
+  }
+
+  .kslot__who {
+    grid-column: 1 / -1;
+  }
+
+  .kmonth__day {
+    min-height: 64px;
+    padding: 0.25rem;
+  }
+
+  .kmonth__note,
+  .kmonth__counts {
+    font-size: 0.62rem;
+  }
+
+  .kcal__pick {
+    margin-left: 0;
+  }
+
+  .kstats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kdialog__body {
+    padding: var(--space-4);
+  }
+}

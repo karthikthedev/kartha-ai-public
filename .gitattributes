@@ -1,0 +1,14 @@
+# Keep LF line endings in the repository and working copy on every OS
+# (the Netlify build runs on Linux; avoids CRLF warnings on Windows).
+* text=auto eol=lf
+
+# Windows batch files need CRLF in the working copy: cmd.exe can misread labels and goto in LF files.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets
+*.png binary
+*.ico binary
+*.jpg binary
+*.webp binary
+*.woff2 binary

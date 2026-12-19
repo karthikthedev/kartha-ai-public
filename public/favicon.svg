@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .b { fill: #2b2f86; }
+    .k { stroke: #ffffff; }
+    .d { fill: #f4a41a; stroke: #fbf8f3; }
+    @media (prefers-color-scheme: dark) {
+      .b { fill: #c3c6f0; }
+      .k { stroke: #20236a; }
+      .d { stroke: #20236a; }
+    }
+  </style>
+  <path class="b" d="M10 2.5H22A7.5 7.5 0 0 1 29.5 10V17.5A7.5 7.5 0 0 1 22 25H15L8.8 29.8L10 25A7.5 7.5 0 0 1 2.5 17.5V10A7.5 7.5 0 0 1 10 2.5Z"/>
+  <path class="k" d="M11.75 8.25V19.25M20 8.25L12.5 14.1M15.3 11.92L20.25 19.25" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="d" cx="26" cy="6" r="4.2" stroke-width="2"/>
+</svg>
